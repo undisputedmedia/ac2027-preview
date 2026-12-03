@@ -106,7 +106,7 @@
     return '<style>' + BASE +
       ':host{background:' + SHORE + '}.bar{height:76px;display:flex;align-items:center;gap:20px;padding:0 4px;background:' + SHORE + '}' +
       '.bar.pin{position:fixed;top:0;z-index:60}.bar.pin:before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;background:' + SHORE + ';z-index:-1}' +
-      '.mark{height:54px;width:auto;display:block}.bt{line-height:1.15;text-decoration:none;color:' + NAVY + '}' +
+      '.mark{height:54px;width:auto;display:block}.plc{height:50px;width:auto;display:block;flex:none}.bt{line-height:1.15;text-decoration:none;color:' + NAVY + '}' +
       '.l1{font-family:Oswald,sans-serif;font-weight:500;font-size:15px;letter-spacing:.13em;text-transform:uppercase}' +
       '.l2{font-size:11px;letter-spacing:.05em;color:rgba(13,7,69,.58)}' +
       'nav{margin-left:auto;display:flex;gap:24px}' +
@@ -114,20 +114,21 @@
       'nav a:hover,nav a.cur{border-bottom-color:' + MAROON + '}.cta{font-size:13px;padding:10px 20px;white-space:nowrap}' +
       '.tog{display:none;margin-left:auto;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.09em;text-transform:uppercase;background:none;border:1px solid rgba(13,7,69,.28);color:' + NAVY + ';padding:9px 16px;border-radius:999px;cursor:pointer}' +
       '@media(max-width:900px){nav{display:none}.tog{display:block}.l2{display:none}.cta{font-size:11px;padding:9px 14px}' +
-      '@media(max-width:420px){.bt{display:none}.bar{gap:12px}.mark{height:48px}}' +
+      '@media(max-width:420px){.bt{display:none}.bar{gap:12px}.mark{height:48px}.plc{height:42px}}' +
       '.open nav{display:flex;flex-direction:column;gap:0;position:fixed;left:0;right:0;top:76px;background:' + SHORE + ';padding:6px 22px 14px;border-bottom:1px solid rgba(13,7,69,.13);box-shadow:0 18px 30px -22px rgba(13,7,69,.4);z-index:50}' +
       '.open nav a{padding:13px 0;border-bottom:1px solid rgba(13,7,69,.13)}}' +
       /* compact (phones): no bar background, logo in a shore circle, floating pill buttons */
       (compact ? '@media(max-width:760px){:host{background:transparent}.bar{height:52px;gap:8px;padding:0 8px;background:transparent}.bar.pin:before{display:none}' +
         '.home{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:' + SHORE + ';box-shadow:0 4px 14px rgba(13,7,69,.22)}' +
         '.mark{height:34px}.bt{display:none}.tog{background:' + SHORE + ';border-color:transparent;padding:9px 15px;font-size:12px;box-shadow:0 4px 14px rgba(13,7,69,.22)}' +
-        '.cta{display:none}' +
+        '.cta{display:none}.plc{height:44px;width:44px;padding:3px;border-radius:50%;background:' + SHORE + ';box-shadow:0 4px 14px rgba(13,7,69,.22)}' +
         '.open nav{top:58px;left:8px;right:8px;border-radius:14px;border:2px solid ' + MAROON + ';box-shadow:0 18px 40px -12px rgba(13,7,69,.55)}.open nav a:last-child{border-bottom:0}.open .tog{border-color:' + MAROON + '}}' : '') +
       '</style>' +
       '<div class="bar"><a class="home" href="/"><img class="mark" src="' + ROOT + 'img/mark-192.webp" width="192" height="199" decoding="async" alt="58th Biennial Antiochian Archdiocese Convention ' + MDASH + ' SoCal"></a>' +
       '<a class="bt" href="/"><div class="l1">AC2027 SoCal</div><div class="l2">July 19' + NDASH + '25, 2027 ' + MIDDOT + ' Anaheim, California</div></a>' +
       '<nav>' + links + '</nav><button class="tog" aria-expanded="false">Menu</button>' +
-      '<a class="btn navy cta" href="/hotel">Book Room</a></div>';
+      '<a class="btn navy cta" href="/hotel">Book Room</a>' +
+      '<img class="plc" src="' + ROOT + 'img/archdiocese-logo.webp" width="432" height="432" decoding="async" alt="Antiochian Orthodox Christian Archdiocese convention logo"></div>';
   }, ['current', 'compact']);
 
   /* news bar: maroon announcement strip under the header. One item shows at a time and the next
