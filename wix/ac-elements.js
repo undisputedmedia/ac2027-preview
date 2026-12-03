@@ -104,12 +104,12 @@
     var cur = el.getAttribute('current') || '', compact = el.hasAttribute('compact');
     var links = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === cur || (n[0] === '/sponsorships' && cur === '/journal') ? ' class="cur"' : '') + '>' + n[1] + '</a>'; }).join('');
     return '<style>' + BASE +
-      ':host{background:' + SHORE + '}.bar{height:76px;display:flex;align-items:center;gap:20px;padding:0 4px;background:' + SHORE + '}' +
+      ':host{background:' + SHORE + '}.bar{height:76px;display:flex;align-items:center;gap:16px;padding:0 4px;background:' + SHORE + '}' +
       '.bar.pin{position:fixed;top:0;z-index:60}.bar.pin:before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;background:' + SHORE + ';z-index:-1}' +
       '.mark{height:54px;width:auto;display:block}.plc{height:50px;width:auto;display:block;flex:none}.bt{line-height:1.15;text-decoration:none;color:' + NAVY + '}' +
       '.l1{font-family:Oswald,sans-serif;font-weight:500;font-size:15px;letter-spacing:.13em;text-transform:uppercase}' +
       '.l2{font-size:11px;letter-spacing:.05em;color:rgba(13,7,69,.58)}' +
-      'nav{margin-left:auto;display:flex;gap:24px}' +
+      'nav{margin-left:auto;display:flex;gap:20px}.l1,.l2 span{white-space:nowrap}.l2 span{display:block}' +
       'nav a{font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:' + NAVY + ';padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}' +
       'nav a:hover,nav a.cur{border-bottom-color:' + MAROON + '}.cta{font-size:13px;padding:10px 20px;white-space:nowrap}' +
       '.tog{display:none;margin-left:auto;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.09em;text-transform:uppercase;background:none;border:1px solid rgba(13,7,69,.28);color:' + NAVY + ';padding:9px 16px;border-radius:999px;cursor:pointer}' +
@@ -125,10 +125,10 @@
         '.open nav{top:58px;left:8px;right:8px;border-radius:14px;border:2px solid ' + MAROON + ';box-shadow:0 18px 40px -12px rgba(13,7,69,.55)}.open nav a:last-child{border-bottom:0}.open .tog{border-color:' + MAROON + '}}' : '') +
       '</style>' +
       '<div class="bar"><a class="home" href="/"><img class="mark" src="' + ROOT + 'img/mark-192.webp" width="192" height="199" decoding="async" alt="58th Biennial Antiochian Archdiocese Convention ' + MDASH + ' SoCal"></a>' +
-      '<a class="bt" href="/"><div class="l1">AC2027 SoCal</div><div class="l2">July 19' + NDASH + '25, 2027 ' + MIDDOT + ' Anaheim, California</div></a>' +
+      '<a class="bt" href="/"><div class="l1">AC2027 SoCal</div><div class="l2"><span>July 19' + NDASH + '25, 2027</span><span>Anaheim, California</span></div></a>' +
       '<nav>' + links + '</nav><button class="tog" aria-expanded="false">Menu</button>' +
       '<a class="btn navy cta" href="/hotel">Book Room</a>' +
-      '<img class="plc" src="' + ROOT + 'img/archdiocese-logo.webp" width="432" height="432" decoding="async" alt="Antiochian Orthodox Christian Archdiocese convention logo"></div>';
+      '<img class="plc" src="' + ROOT + 'img/archdiocese-logo-2x.webp" srcset="' + ROOT + 'img/archdiocese-logo-2x.webp 2x, ' + ROOT + 'img/archdiocese-logo-3x.webp 3x" width="50" height="50" decoding="async" alt="Antiochian Orthodox Christian Archdiocese convention logo"></div>';
   }, ['current', 'compact']);
 
   /* news bar: maroon announcement strip under the header. One item shows at a time and the next
