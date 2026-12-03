@@ -106,7 +106,7 @@
     return '<style>' + BASE +
       ':host{background:' + SHORE + '}.bar{height:76px;display:flex;align-items:center;gap:16px;padding:0 4px;background:' + SHORE + '}' +
       '.bar.pin{position:fixed;top:0;z-index:60}.bar.pin:before{content:"";position:absolute;top:0;bottom:0;left:-100vw;right:-100vw;background:' + SHORE + ';z-index:-1}' +
-      '.mark{height:54px;width:auto;display:block}.plc{height:50px;width:auto;display:block;flex:none}.bt{line-height:1.15;text-decoration:none;color:' + NAVY + '}' +
+      '.mark{height:62px;width:auto;display:block}.plc{height:58px;width:auto;display:block;flex:none}.bt{line-height:1.15;text-decoration:none;color:' + NAVY + '}' +
       '.l1{font-family:Oswald,sans-serif;font-weight:500;font-size:15px;letter-spacing:.13em;text-transform:uppercase}' +
       '.l2{font-size:11px;letter-spacing:.05em;color:rgba(13,7,69,.58)}' +
       'nav{margin-left:auto;display:flex;gap:20px}.l1,.l2 span{white-space:nowrap}.l2 span{display:block}' +
@@ -128,7 +128,7 @@
       '<a class="bt" href="/"><div class="l1">AC2027 SoCal</div><div class="l2"><span>July 19' + NDASH + '25, 2027</span><span>Anaheim, California</span></div></a>' +
       '<nav>' + links + '</nav><button class="tog" aria-expanded="false">Menu</button>' +
       '<a class="btn navy cta" href="/hotel">Book Room</a>' +
-      '<img class="plc" src="' + ROOT + 'img/archdiocese-logo-2x.webp" srcset="' + ROOT + 'img/archdiocese-logo-2x.webp 2x, ' + ROOT + 'img/archdiocese-logo-3x.webp 3x" width="50" height="50" decoding="async" alt="Antiochian Orthodox Christian Archdiocese convention logo"></div>';
+      '<img class="plc" src="' + ROOT + 'img/archdiocese-logo-2x.webp" srcset="' + ROOT + 'img/archdiocese-logo-2x.webp 2x, ' + ROOT + 'img/archdiocese-logo-3x.webp 3x" width="58" height="58" decoding="async" alt="Antiochian Orthodox Christian Archdiocese convention logo"></div>';
   }, ['current', 'compact']);
 
   /* news bar: maroon announcement strip under the header. One item shows at a time and the next
