@@ -14,6 +14,11 @@
     document.head.appendChild(s);
   }
   var PASSKEY = 'https://book.passkey.com/go/2027SoCalAntiochianArchdiocese';
+  /* Registration lives on the Archdiocese's own system (antiochianevents.org). Every link to it
+     carries UTM tags so their analytics credit this site; utm_content = the page it was clicked on. */
+  var REG_URL = 'https://www.antiochianevents.org/events/2027-archdiocese-convention/registration';
+  function regUrl() { return REG_URL + '?utm_source=ac2027socal&utm_medium=website&utm_campaign=registration&utm_content=' +
+    encodeURIComponent((location.pathname.replace(/^\/|\/$/g, '') || 'home')); }
   /* links that leave the site (hotel booking, social, forms) open in a new tab */
   function tgt(u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''; }
   var NAVY = '#0D0745', SHORE = '#FAF8F5', GOLD = '#FDCE3E', MAROON = '#90294F';
@@ -33,10 +38,10 @@
        hotel_block_click  -> book.passkey.com            (GA4 key event; Meta HotelBlockClick)
        chms_form_click    -> *.churchofficechms.com      (sponsor, journal, donate;
                              Meta SponsorFormClick / JournalFormClick / SupportFormClick)
-       registration_click -> REG_HOST, once registration opens (Meta RegistrationClick)
+       registration_click -> www.antiochianevents.org (GA4 key event; Meta RegistrationClick)
        outbound_link      -> any other external link (social etc.)
      Every click is also pushed to dataLayer as event "ac_link_click" for GTM. */
-  var REG_HOST = '';
+  var REG_HOST = 'www.antiochianevents.org';
   function track(a, el) {
     var u; try { u = new URL(a.href, location.href); } catch (e) { return; }
     if (!/^https?:$/.test(u.protocol) || u.hostname === location.hostname) return;
@@ -127,7 +132,7 @@
       '<div class="bar"><a class="home" href="/"><img class="mark" src="' + ROOT + 'img/mark-192.webp" width="192" height="199" decoding="async" alt="58th Biennial Antiochian Archdiocese Convention ' + MDASH + ' SoCal"></a>' +
       '<a class="bt" href="/"><div class="l1">AC2027 SoCal</div><div class="l2"><span>July 19' + NDASH + '25, 2027</span><span>Anaheim, California</span></div></a>' +
       '<nav>' + links + '</nav><button class="tog" aria-expanded="false">Menu</button>' +
-      '<a class="btn navy cta" href="/hotel">Book Room</a>' +
+      '<a class="btn navy cta" href="' + esc(regUrl()) + '" target="_blank" rel="noopener">Register</a>' +
       '<img class="plc" src="' + ROOT + 'img/archdiocese-logo-2x.webp" srcset="' + ROOT + 'img/archdiocese-logo-2x.webp 2x, ' + ROOT + 'img/archdiocese-logo-3x.webp 3x" width="58" height="58" decoding="async" alt="Antiochian Orthodox Christian Archdiocese convention logo"></div>';
   }, ['current', 'compact']);
 
@@ -136,8 +141,8 @@
      Once the header scrolls away the bar pins to the top of the screen.
      Edit NEWS to change the announcements on every page at once. */
   var NEWS = [
+    ['Registration is now open', 'Register now', 'REGISTER'],
     ['Hotel room block is live', 'Book now', PASSKEY],
-    ['Registration opens soon', 'Get updates', '/get-notified'],
     ['Sponsorship tiers available', 'See options', '/sponsorships'],
     ['Vendor spaces now available', 'Learn more', '/vendors']
   ];
@@ -183,7 +188,8 @@
   define('ac-newsbar', function (el) {
     var dock = el.getAttribute('dock') === 'bottom';
     var list = NEWS.map(function (n, k) {
-      return '<a class="it' + (k === 0 ? ' on' : '') + '" href="' + esc(n[2]) + '"' + tgt(n[2]) + '><span class="tx">' + esc(n[0]) + '</span><span class="go">' + esc(n[1]) + ' \u2192</span></a>';
+      var u = n[2] === 'REGISTER' ? regUrl() : n[2];
+      return '<a class="it' + (k === 0 ? ' on' : '') + '" href="' + esc(u) + '"' + tgt(u) + '><span class="tx">' + esc(n[0]) + '</span><span class="go">' + esc(n[1]) + ' \u2192</span></a>';
     }).join('');
     return '<style>' + BASE + ':host{display:block;height:100%}' +
       '.bar{position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:100%;min-height:34px;background:' + MAROON + ';overflow:hidden;z-index:40;pointer-events:auto}' +
@@ -217,13 +223,13 @@
       '<a class="btn gold" href="' + PASSKEY + '"' + tgt(PASSKEY) + '>Reserve Your Room</a></div>';
   });
 
-  /* buttons: items="Label|url;Label|url" (url PASSKEY = hotel link) styles="navy,outline" align="left|center" */
+  /* buttons: items="Label|url;Label|url" (url PASSKEY = hotel link, REGISTER = registration) styles="navy,outline" align="left|center" */
   define('ac-buttons', function (el) {
     var items = (el.getAttribute('items') || 'Reserve Your Room|PASSKEY;Get Updates|/get-notified').split(';');
     var styles = (el.getAttribute('styles') || 'navy,outline').split(',');
     var align = el.getAttribute('align') === 'left' ? 'flex-start' : 'center';
     var html = items.map(function (it, i) {
-      var p = it.split('|'); var url = p[1] === 'PASSKEY' ? PASSKEY : p[1];
+      var p = it.split('|'); var url = p[1] === 'PASSKEY' ? PASSKEY : p[1] === 'REGISTER' ? regUrl() : p[1];
       return '<a class="btn ' + esc(styles[i] || 'navy') + '" href="' + esc(url) + '"' + tgt(url) + '>' + esc(p[0]) + '</a>';
     }).join('');
     return '<style>' + BASE + '.row{display:flex;gap:13px;flex-wrap:wrap;justify-content:' + align + '}' +
@@ -496,7 +502,8 @@
      Edit LINKS / SOCIAL to change the buttons. Every tap is reported as GA4 event "links_click"
      (link_text = button label), on top of the usual outbound tracking. */
   var LINKS = [
-    ['Book Your Room', PASSKEY, 'gold'],
+    ['Register Now', 'REGISTER', 'gold'],
+    ['Book Your Room', PASSKEY],
     ['Get Updates', '/get-notified'],
     ['Registration', '/registration'],
     ['Sponsors & Journal', '/sponsorships'],
@@ -528,7 +535,8 @@
   };
   define('ac-links', function () {
     var btns = LINKS.map(function (l) {
-      return '<a class="btn ' + (l[2] || 'w') + '" href="' + esc(l[1]) + '"' + tgt(l[1]) + '>' + esc(l[0]) + '</a>';
+      var u = l[1] === 'REGISTER' ? regUrl() : l[1];
+      return '<a class="btn ' + (l[2] || 'w') + '" href="' + esc(u) + '"' + tgt(u) + '>' + esc(l[0]) + '</a>';
     }).join('');
     var soc = SOCIAL.map(function (l) { return '<a class="s" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>'; }).join('');
     return '<style>' + BASE + ':host{background:' + NAVY + ';min-height:100%}' +
