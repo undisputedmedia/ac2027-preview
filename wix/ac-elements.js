@@ -17,8 +17,29 @@
   /* Registration lives on the Archdiocese's own system (antiochianevents.org). Every link to it
      carries UTM tags so their analytics credit this site; utm_content = the page it was clicked on. */
   var REG_URL = 'https://www.antiochianevents.org/events/2027-archdiocese-convention/registration';
+  /* First touch: how this visitor first reached the site (their UTM source/medium/campaign, an ad click id,
+     or the referring site), kept for 90 days in this browser only. It rides along on registration links as
+     utm_term, so the Archdiocese's analytics show e.g. "facebook_social_registration via ac2027socal". */
+  var FIRST_TOUCH = (function () {
+    try {
+      var KEY = 'ac_ft', now = Date.now(), saved = localStorage.getItem(KEY);
+      if (saved) { var p = saved.split('|'); if (now - (+p[1] || 0) < 7776e6) return p[0]; }
+      var q = new URLSearchParams(location.search), v = '';
+      if (q.get('utm_source')) v = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join('_');
+      else if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) v = 'google_cpc';
+      else if (q.get('fbclid')) v = 'facebook_click';
+      else if (document.referrer) {
+        var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (h && h !== location.hostname.replace(/^www\./, '')) v = 'ref_' + h;
+      }
+      v = (v || 'direct').toLowerCase().replace(/[^a-z0-9_.-]+/g, '-').slice(0, 80);
+      localStorage.setItem(KEY, v + '|' + now);
+      return v;
+    } catch (e) { return ''; }
+  })();
   function regUrl() { return REG_URL + '?utm_source=ac2027socal&utm_medium=website&utm_campaign=registration&utm_content=' +
-    encodeURIComponent((location.pathname.replace(/^\/|\/$/g, '') || 'home')); }
+    encodeURIComponent((location.pathname.replace(/^\/|\/$/g, '') || 'home')) +
+    (FIRST_TOUCH ? '&utm_term=' + encodeURIComponent(FIRST_TOUCH) : ''); }
   /* links that leave the site (hotel booking, social, forms) open in a new tab */
   function tgt(u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''; }
   var NAVY = '#0D0745', SHORE = '#FAF8F5', GOLD = '#FDCE3E', MAROON = '#90294F';
