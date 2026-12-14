@@ -2,7 +2,7 @@
    Text that crawlers must read lives in native Wix text, not here.
    Wix: Add > Embed Code > Custom Element > Server URL =
    https://undisputedmedia.github.io/ac2027-preview/wix/ac-elements.js
-   Tags: ac-header, ac-newsbar, ac-ratecard, ac-buttons, ac-hero-bg, ac-footer-links, ac-journal-samples, ac-journal-book, ac-schedule, ac-sponsors, ac-video, ac-links
+   Tags: ac-header, ac-newsbar, ac-ratecard, ac-buttons, ac-hero-bg, ac-footer-links, ac-footer-marks, ac-journal-samples, ac-journal-book, ac-schedule, ac-sponsors, ac-video, ac-links
    Keep this file ASCII-only (use \u escapes) so it renders the same under any charset. */
 (function () {
   var ROOT = 'https://undisputedmedia.github.io/ac2027-preview/';
@@ -596,6 +596,19 @@
       '.c2>div+div{margin-top:26px}' +
       '@media(max-width:400px){.g{gap:18px}li{font-size:13.5px}}</style>' +
       '<div class="g"><div class="c2">' + col('Pages', pages) + col('Follow Us', social) + '</div><div class="c2">' + col('Plan Your Trip', trip) + col('Get Involved', involved) + '</div></div>';
+  });
+
+  /* footer marks: the convention mark beside the Archdiocese theme icon, in the footer's bottom-left corner.
+     align="center" centers them (phones). */
+  define('ac-footer-marks', function (el) {
+    var center = el.getAttribute('align') === 'center';
+    return '<style>' + BASE + ':host{height:100%}' +
+      '.m{display:flex;align-items:center;gap:22px;height:100%;justify-content:' + (center ? 'center' : 'flex-start') + '}' +
+      '.ac{height:112px;width:auto;display:block}' +
+      '.th{height:80px;width:80px;display:block;border-radius:50%;box-shadow:0 0 0 3px rgba(250,248,245,.9)}' +
+      '@media(max-width:600px){.ac{height:96px}.th{height:70px;width:70px}}</style>' +
+      '<div class="m"><img class="ac" src="' + ROOT + 'img/mark-keyline.webp" width="420" height="436" loading="lazy" decoding="async" alt="58th Biennial Antiochian Archdiocese Convention ' + MDASH + ' SoCal">' +
+      '<img class="th" src="' + ROOT + 'img/archdiocese-logo-3x.webp" width="150" height="150" loading="lazy" decoding="async" alt="Antiochian Orthodox Christian Archdiocese convention logo"></div>';
   });
 
   /* schedule: the day-by-day program, one tab per day (data from the 2026 schedule embed;
