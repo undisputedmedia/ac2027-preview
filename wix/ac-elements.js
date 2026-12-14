@@ -606,7 +606,7 @@
       '.m{display:flex;align-items:center;gap:22px;height:100%;justify-content:' + (center ? 'center' : 'flex-start') + '}' +
       '.ac{height:112px;width:auto;display:block}' +
       '.th{height:80px;width:80px;display:block;border-radius:50%;box-shadow:0 0 0 3px rgba(250,248,245,.9)}' +
-      '@media(max-width:600px){.ac{height:96px}.th{height:70px;width:70px}}</style>' +
+      '@media(max-width:600px){.m{justify-content:center}.ac{height:96px}.th{height:70px;width:70px}}</style>' +
       '<div class="m"><img class="ac" src="' + ROOT + 'img/mark-keyline.webp" width="420" height="436" loading="lazy" decoding="async" alt="58th Biennial Antiochian Archdiocese Convention ' + MDASH + ' SoCal">' +
       '<img class="th" src="' + ROOT + 'img/archdiocese-logo-3x.webp" width="150" height="150" loading="lazy" decoding="async" alt="Antiochian Orthodox Christian Archdiocese convention logo"></div>';
   });
