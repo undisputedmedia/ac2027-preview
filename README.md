@@ -6,4 +6,4 @@ Preview of the 58th Biennial Antiochian Archdiocese Convention site. The main pa
 
 Static HTML, no build step. Push to `main` and GitHub Pages redeploys.
 
-See `CLAUDE.md` for the brand system, contrast rules, locked facts and known issues.
+The brand system, contrast rules, locked facts and known issues are kept in the private project notes, outside this repo.
